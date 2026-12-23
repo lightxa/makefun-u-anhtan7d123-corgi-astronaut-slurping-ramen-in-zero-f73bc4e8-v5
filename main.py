@@ -44,7 +44,7 @@ RED = (214, 48, 49)
 RED_D = (160, 28, 38)
 NOODLE = (255, 205, 92)
 NOODLE_D = (232, 164, 54)
-BROTH = (255, 166, 66)
+BROTH = (255, 158, 58)
 BROWN = (122, 72, 38)
 
 
@@ -389,6 +389,13 @@ def draw_floating(img):
     # floating chili + spoon
     d.arc(box(858, 588, 946, 664), start=300, end=130, fill=RED, width=sc(17))
     line(d, [(930, 606), (946, 584)], (86, 196, 92), 9)
+    # polish: broth droplets escaping the bowl + tiny star sparkles
+    for (gx, gy, r) in [(318, 742, 9), (372, 700, 6), (646, 728, 8),
+                        (700, 686, 5), (500, 690, 6)]:
+        circle(d, gx, gy, r, fill=(255, 176, 84, 235))
+        circle(d, gx - r * 0.3, gy - r * 0.3, r * 0.35, fill=(255, 238, 200, 240))
+    for (gx, gy, r) in [(940, 392, 11), (906, 526, 8), (248, 560, 9)]:
+        star(d, gx, gy, r, (255, 238, 180, 235))
 
 
 def main():
